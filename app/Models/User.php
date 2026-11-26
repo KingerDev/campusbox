@@ -9,11 +9,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -25,6 +26,10 @@ class User extends Authenticatable
         'email',
         'phone',
         'password',
+        'delivery_address',
+        'notify_nearby',
+        'notify_favorites',
+        'notify_reminder',
     ];
 
     /**
@@ -55,6 +60,11 @@ class User extends Authenticatable
             'two_factor_confirmed_at' => 'datetime',
             'is_demo' => 'boolean',
             'is_admin' => 'boolean',
+            'student_verified_at' => 'datetime',
+            'student_verified_until' => 'date',
+            'notify_nearby' => 'boolean',
+            'notify_favorites' => 'boolean',
+            'notify_reminder' => 'boolean',
         ];
     }
 
@@ -80,5 +90,26 @@ class User extends Authenticatable
         return $this->memberships()->where('role', BusinessRole::Owner)
             ->whereHas('business', fn ($q) => $q->where('is_demo', false))
             ->with('business')->get()->pluck('business.name')->all();
+    }
+
+    /** Overený študent: overenie platí do konca semestra, potom ho appka vyžiada znova. */
+    public function isVerifiedStudent(): bool
+    {
+        return $this->student_verified_until !== null && $this->student_verified_until->endOfDay()->isFuture();
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    public function favorites(): HasMany
+    {
+        return $this->hasMany(Favorite::class);
+    }
+
+    public function pushTokens(): HasMany
+    {
+        return $this->hasMany(PushToken::class);
     }
 }

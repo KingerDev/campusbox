@@ -14,11 +14,19 @@ class OrderItem extends Model
         return [
             'unit_price' => 'decimal:2',
             'commission_rate' => 'decimal:4',
+            'regular_price' => 'decimal:2',
+            'options' => 'array',
         ];
     }
 
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
+    }
+
+    /** Vybrané voľby jedným riadkom, napr. „Veľká · Parmezán navyše“. */
+    public function optionsLabel(): string
+    {
+        return collect($this->options ?? [])->pluck('n')->join(' · ');
     }
 }

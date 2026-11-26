@@ -143,6 +143,22 @@ class Business extends Model
         return $this->hasMany(Payout::class);
     }
 
+    public function favorites(): HasMany
+    {
+        return $this->hasMany(Favorite::class);
+    }
+
+    public function ratings(): HasMany
+    {
+        return $this->hasMany(Rating::class);
+    }
+
+    /** Ulica a číslo bez PSČ a mesta, napr. „Tajovského 40“. */
+    public function shortAddress(): string
+    {
+        return trim(explode(',', $this->address)[0]);
+    }
+
     /**
      * Podniky, ktoré smú vidieť študenti v appke: overené správcom a nie ukážkové.
      * Každý verejný výpis podnikov a ponúk musí ísť cez tento scope.

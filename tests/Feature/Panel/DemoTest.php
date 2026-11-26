@@ -127,7 +127,7 @@ class DemoTest extends PanelTestCase
         $this->assertSame(0, User::where('is_demo', true)->count());
         $this->assertDatabaseMissing('orders', ['business_id' => $demo->id]);
         $this->assertNotNull($this->business->fresh());
-        $this->assertSame(3, User::count());
+        $this->assertSame(4, User::count()); // tím ukážkového podniku + demo študentka
     }
 
     public function test_demo_is_refused_when_the_limit_is_reached()

@@ -729,7 +729,10 @@ const glass = (k: string) =>
                 </div>
                 <div class="flex flex-wrap justify-between gap-3 border-t-[1.5px] border-[rgba(255,246,234,.16)] pt-5 text-[13px] text-[#9C8574]">
                     <span>© {{ new Date().getFullYear() }} CampusBox</span>
-                    <span>Obchodné podmienky · Ochrana osobných údajov</span>
+                    <span class="flex gap-4">
+                        <a :href="route('legal.terms')" class="text-cb-cream no-underline hover:text-white">Obchodné podmienky</a>
+                        <a :href="route('legal.privacy')" class="text-cb-cream no-underline hover:text-white">Ochrana osobných údajov</a>
+                    </span>
                 </div>
             </div>
         </footer>

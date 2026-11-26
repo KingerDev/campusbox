@@ -13,3 +13,6 @@ Schedule::command('campusbox:expire-orders')->everyFiveMinutes()->withoutOverlap
 
 // Ukážkové podniky návštevníkov sa po vypršaní zmažú aj s dočasnými účtami.
 Schedule::command('campusbox:prune-demos')->hourly()->withoutOverlapping();
+
+// Pripomienka študentom 30 minút pred výdajom.
+Schedule::command('campusbox:remind-orders')->everyFiveMinutes()->withoutOverlapping();

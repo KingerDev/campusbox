@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Order extends Model
 {
@@ -24,6 +26,10 @@ class Order extends Model
             'ready_at' => 'datetime',
             'issued_at' => 'datetime',
             'closed_at' => 'datetime',
+            'delivery_fee' => 'decimal:2',
+            'refunded_amount' => 'decimal:2',
+            'refunded_at' => 'datetime',
+            'reminded_at' => 'datetime',
         ];
     }
 
@@ -35,6 +41,69 @@ class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function rating(): HasOne
+    {
+        return $this->hasOne(Rating::class);
+    }
+
+    public function report(): HasOne
+    {
+        return $this->hasOne(OrderReport::class);
+    }
+
+    public function isMenu(): bool
+    {
+        return $this->items->contains('type', 'menu');
+    }
+
+    /** Začiatok okna výdaja (len študentské menu; záchrana sa vydáva priebežne až do konca). */
+    public function pickupFrom(): ?string
+    {
+        return $this->pickup_from ?: ($this->isMenu() ? trim(explode('–', $this->business->menu_slot)[0] ?? '') ?: null : null);
+    }
+
+    /** Koniec výdaja: uložený pri objednávke, pri starších objednávkach podľa aktuálneho nastavenia podniku. */
+    public function pickupTo(): string
+    {
+        return $this->pickup_to ?: ($this->isMenu()
+            ? (trim(explode('–', $this->business->menu_slot)[1] ?? '') ?: '23:59')
+            : $this->business->rescueUntil());
+    }
+
+    public function at(string $time): CarbonImmutable
+    {
+        return CarbonImmutable::parse($this->pickup_date->toDateString().' '.$time);
+    }
+
+    /** Kedy má študent prísť: čas od podniku (eta), inak začiatok okna, inak koniec výdaja. */
+    public function pickupAt(): CarbonImmutable
+    {
+        return $this->at($this->eta ?: ($this->pickupFrom() ?: $this->pickupTo()));
+    }
+
+    /** Dokedy sa dá potvrdená objednávka zadarmo zrušiť (30 min pred výdajom). */
+    public function cancelDeadline(): CarbonImmutable
+    {
+        return $this->pickupAt()->subMinutes((int) config('campusbox.cancel_minutes_before'));
+    }
+
+    /** Ak podnik jedlo dovtedy nevydá, peniaze sa vrátia automaticky. */
+    public function autoRefundAt(): CarbonImmutable
+    {
+        return $this->at($this->pickupTo())->addMinutes((int) config('campusbox.auto_refund_minutes_after'));
+    }
+
+    public function canBeCancelledByStudent(): bool
+    {
+        return $this->status === OrderStatus::New
+            || ($this->status === OrderStatus::Preparing && now()->lessThan($this->cancelDeadline()));
     }
 
     public function scopeToday(Builder $query): void
@@ -50,7 +119,7 @@ class Order extends Model
     /** Krátky popis obsahu, napr. „1× Polievka, 2× Balíček prekvapenie“. */
     public function itemsLabel(): string
     {
-        return $this->items->map(fn (OrderItem $i) => $i->quantity.'× '.($i->type === 'menu' ? 'Menu · ' : '').$i->name)->join(', ');
+        return $this->items->map(fn (OrderItem $i) => $i->quantity.'× '.($i->type === 'menu' ? 'Menu · ' : '').$i->name.($i->optionsLabel() ? ' ('.$i->optionsLabel().')' : ''))->join(', ');
     }
 
     public function quantity(): int

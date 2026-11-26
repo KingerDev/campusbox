@@ -6,6 +6,7 @@ use App\Enums\OfferType;
 use App\Http\Controllers\Controller;
 use App\Models\OfferItem;
 use App\Services\OfferBoard;
+use App\Services\Student\Notifier;
 use App\Support\CurrentBusiness;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -111,6 +112,11 @@ class OfferController extends Controller
                 'delivery_by' => data_get($data, 'delivery.by', $business->delivery_by),
             ]);
         });
+
+        // Obľúbeným a študentom v okolí dáme vedieť (raz za deň a typ ponuky).
+        if ($business->isApproved() && ! $business->is_demo && $published > 0) {
+            app(Notifier::class)->offerPublished($business, $type);
+        }
 
         // Neoverený podnik si ponuku môže pripraviť, ale študenti ju ešte nevidia (Business::visibleToStudents) – nesľubujeme zverejnenie.
         return back()->with('toast', $business->isApproved()
