@@ -1,9 +1,25 @@
 import { router } from '@inertiajs/vue3';
-import { reactive } from 'vue';
+import { reactive, ref } from 'vue';
 import type { PanelOrder } from './usePanel';
 
 /** Zdieľaný stav: ktorá objednávka sa práve potvrdzuje (modal je v layoute). */
 export const confirmState = reactive<{ order: PanelOrder | null }>({ order: null });
+
+/** Aktuálny čas v minútach, obnovuje sa každých 30 s (na zvýraznenie meškajúcich objednávok). */
+const nowMin = ref(0);
+const tick = () => {
+    const d = new Date();
+    nowMin.value = d.getHours() * 60 + d.getMinutes();
+};
+tick();
+if (typeof window !== 'undefined') window.setInterval(tick, 30_000);
+
+/** Pripravuje sa a sľúbený čas už uplynul – študent čaká. */
+export const isOverdue = (order: PanelOrder) => {
+    if (order.status !== 'prip' || !order.eta) return false;
+    const [h, m] = order.eta.split(':').map(Number);
+    return nowMin.value > h * 60 + m;
+};
 
 /** Objednávka, ktorej sa práve mení čas „pripravené o“ (napr. pri zdržaní). */
 export const etaState = reactive<{ order: PanelOrder | null }>({ order: null });
@@ -21,7 +37,13 @@ export function useOrderActions() {
     const reschedule = (order: PanelOrder, eta: string) => post(order, 'reschedule', { eta });
     /** Druhá akcia pri objednávke, ktorá sa pripravuje: zmeniť (alebo doplniť) čas. */
     const etaActionFor = (order: PanelOrder) =>
-        order.status === 'prip' ? { label: order.eta ? `Zmeniť čas (${order.eta})` : 'Nastaviť čas', run: () => openEta(order) } : null;
+        order.status === 'prip'
+            ? {
+                  label: isOverdue(order) ? `Mešká (${order.eta}) · posunúť čas` : order.eta ? `Zmeniť čas (${order.eta})` : 'Nastaviť čas',
+                  overdue: isOverdue(order),
+                  run: () => openEta(order),
+              }
+            : null;
     const ready = (order: PanelOrder) => post(order, 'ready');
     const handover = (order: PanelOrder) => post(order, 'handover');
     const issue = (order: PanelOrder) => post(order, 'issue');

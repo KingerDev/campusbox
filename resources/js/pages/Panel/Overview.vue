@@ -173,7 +173,12 @@ const dismissOnb = () => router.post(route('panel.onboarding.dismiss'), {}, { pr
                     <button
                         v-if="etaActionFor(o)"
                         type="button"
-                        class="flex h-9 items-center rounded-full border-[1.5px] border-cb-line bg-white px-4 text-[13px] font-bold text-cb-ink hover:border-cb-ink/40"
+                        class="flex h-9 items-center rounded-full border-[1.5px] px-4 text-[13px] font-bold"
+                        :class="
+                            etaActionFor(o)!.overdue
+                                ? 'border-cb-red bg-[rgba(219,59,34,.1)] text-cb-red'
+                                : 'border-cb-line bg-white text-cb-ink hover:border-cb-ink/40'
+                        "
                         @click="etaActionFor(o)!.run()"
                     >
                         {{ etaActionFor(o)!.label }}

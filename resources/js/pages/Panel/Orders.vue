@@ -111,7 +111,12 @@ const rows = computed(() =>
                 <button
                     v-if="etaActionFor(r)"
                     type="button"
-                    class="flex h-9 items-center rounded-full border-[1.5px] border-cb-line bg-white px-4 text-[13px] font-bold text-cb-ink hover:border-cb-ink/40"
+                    class="flex h-9 items-center rounded-full border-[1.5px] px-4 text-[13px] font-bold"
+                    :class="
+                        etaActionFor(r)!.overdue
+                            ? 'border-cb-red bg-[rgba(219,59,34,.1)] text-cb-red'
+                            : 'border-cb-line bg-white text-cb-ink hover:border-cb-ink/40'
+                    "
                     @click="etaActionFor(r)!.run()"
                 >
                     {{ etaActionFor(r)!.label }}
