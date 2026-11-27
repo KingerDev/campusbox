@@ -19,7 +19,7 @@ Niekto (dúfame, že ty) požiadal o nové heslo do appky CampusBox. V appke zad
 **{{ $code }}**
 </x-mail::panel>
 
-Kód platí {{ $minutes }} minút a dá sa použiť len raz. Ak si oň nežiadal, e‑mail pokojne ignoruj – tvoje heslo ostáva bez zmeny.
+Kód platí {{ $minutes }} minút a dá sa použiť len raz. {{ $student ? 'Ak si o overenie nežiadal, e‑mail pokojne ignoruj.' : 'Ak si oň nežiadal, e‑mail pokojne ignoruj – tvoje heslo ostáva bez zmeny.' }}
 
 Tím CampusBox
 </x-mail::message>
