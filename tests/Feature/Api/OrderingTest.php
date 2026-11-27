@@ -37,6 +37,21 @@ class OrderingTest extends ApiTestCase
         $this->assertSame([], $this->getJson('/api/v1/offers')->json('data'));
     }
 
+    public function test_image_urls_are_absolute_for_the_app()
+    {
+        $this->student();
+        $this->business->update(['cover_path' => 'businesses/1/cover.jpg', 'logo_path' => 'businesses/1/logo.png']);
+        $this->business->dishes()->first()->update(['photo_path' => 'dishes/1/rizoto.jpg']);
+
+        $card = $this->getJson('/api/v1/offers')->json('data.0.business');
+        $this->assertSame(url('/storage/businesses/1/cover.jpg'), $card['cover_url']);
+        $this->assertStringStartsWith('http', $card['logo_url']);
+
+        $items = collect($this->getJson("/api/v1/businesses/{$this->business->id}")->json('data.offers'))->filter()->flatMap(fn ($o) => $o['items']);
+        $this->assertTrue($items->pluck('photo_url')->filter()->isNotEmpty());
+        $this->assertTrue($items->pluck('photo_url')->filter()->every(fn ($u) => str_starts_with($u, 'http')));
+    }
+
     public function test_student_orders_and_pays_and_business_sees_it_as_new()
     {
         $user = $this->student();

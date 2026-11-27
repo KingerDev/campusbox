@@ -156,8 +156,8 @@ class Catalog
             'address' => $business->shortAddress(),
             'latitude' => $business->latitude,
             'longitude' => $business->longitude,
-            'cover_url' => $business->coverUrl(),
-            'logo_url' => $business->logoUrl(),
+            'cover_url' => self::absolute($business->coverUrl()),
+            'logo_url' => self::absolute($business->logoUrl()),
             'color' => self::COLORS[$business->type] ?? '#E3C3A0',
             'rating' => $business->ratings_avg_stars !== null ? round((float) $business->ratings_avg_stars, 1) : null,
             'reviews' => (int) $business->ratings_count,
@@ -184,7 +184,7 @@ class Catalog
             'price_cents' => Money::cents($item->price),
             'regular_cents' => Money::cents($item->regular_price),
             'left' => $left,
-            'photo_url' => $dish?->photoUrl(),
+            'photo_url' => self::absolute($dish?->photoUrl()),
             'color' => $dish ? (OfferBoard::PLACEHOLDER[$dish->category] ?? '#E3C3A0') : '#F6B77E',
             'vegetarian' => (bool) ($dish?->vegetarian || $dish?->vegan),
             // Balíček prekvapenie môže obsahovať čokoľvek z menu podniku.
@@ -207,5 +207,11 @@ class Catalog
             'max' => ! empty($g['max']) ? (int) $g['max'] : null,
             'options' => array_values(array_map(fn (array $o) => ['n' => (string) ($o['n'] ?? ''), 'price_cents' => Money::cents($o['p'] ?? 0)], $g['opts'] ?? [])),
         ], $dish?->option_groups ?? []));
+    }
+
+    /** Disk vracia relatívne „/storage/…“ (stačí webu); appka potrebuje celú adresu so serverom. */
+    private static function absolute(?string $path): ?string
+    {
+        return $path === null ? null : url($path);
     }
 }
