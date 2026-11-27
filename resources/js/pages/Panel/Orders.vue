@@ -7,7 +7,7 @@ import { computed, ref } from 'vue';
 
 const props = defineProps<{ orders: PanelOrder[] }>();
 const { can } = usePanel();
-const { actionFor, openConfirm } = useOrderActions();
+const { actionFor, etaActionFor, openConfirm } = useOrderActions();
 
 const count = (s: string) => props.orders.filter((o) => o.status === s).length;
 const sub = computed(() => `${count('nova')} na potvrdenie · ${count('prip')} sa pripravuje · ${count('hot')} pripravené`);
@@ -108,6 +108,14 @@ const rows = computed(() =>
                 </span>
                 <span v-if="can('money')" class="flex-[0_0_64px] font-bold">{{ eur(r.sum) }}</span>
                 <StatusPill :order="r" />
+                <button
+                    v-if="etaActionFor(r)"
+                    type="button"
+                    class="flex h-9 items-center rounded-full border-[1.5px] border-cb-line bg-white px-4 text-[13px] font-bold text-cb-ink hover:border-cb-ink/40"
+                    @click="etaActionFor(r)!.run()"
+                >
+                    {{ etaActionFor(r)!.label }}
+                </button>
                 <button
                     v-if="actionFor(r)"
                     type="button"

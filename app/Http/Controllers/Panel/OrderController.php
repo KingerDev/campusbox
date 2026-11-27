@@ -53,6 +53,19 @@ class OrderController extends Controller
             : 'Potvrdené · čas upresníte tlačidlom Pripravené');
     }
 
+    /** Zmena času „pripravené o“ po potvrdení, napr. keď sa príprava zdrží. */
+    public function reschedule(Request $request, CurrentBusiness $current, Order $order): RedirectResponse
+    {
+        $this->own($current, $order);
+        $data = $request->validate(['eta' => ['required', 'date_format:H:i']], ['eta.required' => 'Vyberte nový čas.', 'eta.date_format' => 'Čas zadajte vo formáte 18:30.']);
+        $previous = $order->eta;
+        $this->workflow->reschedule($order, $data['eta']);
+
+        return back()->with('toast', $previous === $data['eta']
+            ? 'Čas ostáva '.$data['eta']
+            : 'Nový čas '.$data['eta'].' · študent dostal upozornenie');
+    }
+
     public function reject(Request $request, CurrentBusiness $current, Order $order): RedirectResponse
     {
         $this->own($current, $order);

@@ -22,6 +22,21 @@ class OrderWorkflow
         $this->notifier->confirmed($order);
     }
 
+    /**
+     * Podnik posunie čas, kedy bude jedlo pripravené (zdržanie alebo skôr hotové).
+     * Dá sa len kým sa pripravuje; študent dostane správu s novým časom.
+     */
+    public function reschedule(Order $order, string $eta): void
+    {
+        $this->expect($order, [OrderStatus::Preparing]);
+        $previous = $order->eta;
+        if ($previous === $eta) {
+            return;
+        }
+        $order->update(['eta' => $eta]);
+        $this->notifier->rescheduled($order, $previous);
+    }
+
     public function reject(Order $order, string $reason): void
     {
         $this->expect($order, [OrderStatus::New]);

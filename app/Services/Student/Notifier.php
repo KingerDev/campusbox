@@ -24,6 +24,18 @@ class Notifier
             : 'O čase výdaja ti dáme vedieť.');
     }
 
+    /** Podnik zmenil čas prípravy – zdržanie aj skorší čas, aby študent nešiel zbytočne skoro či neskoro. */
+    public function rescheduled(Order $order, ?string $previous): void
+    {
+        $what = $order->isDelivery() ? 'Doručíme okolo '.$order->eta : 'Pripravené bude o '.$order->eta;
+        $title = match (true) {
+            $previous === null => 'Podnik upresnil čas',
+            $order->eta > $previous => 'Jedlo bude o chvíľu neskôr',
+            default => 'Jedlo bude hotové skôr',
+        };
+        $this->toOrder($order, $title, $what.($previous ? ' (namiesto '.$previous.').' : '.'));
+    }
+
     public function ready(Order $order): void
     {
         if (! $order->isDelivery()) {

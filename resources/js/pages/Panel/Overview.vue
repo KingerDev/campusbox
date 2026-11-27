@@ -16,7 +16,7 @@ const props = defineProps<{
 }>();
 
 const { panel, can } = usePanel();
-const { actionFor } = useOrderActions();
+const { actionFor, etaActionFor } = useOrderActions();
 
 const total = computed(() => Math.max(1, props.kpi.offered, props.kpi.reserved));
 const pIssued = computed(() => (props.kpi.issued / total.value) * 100);
@@ -170,6 +170,14 @@ const dismissOnb = () => router.post(route('panel.onboarding.dismiss'), {}, { pr
                         <span class="text-xs font-bold text-cb-taupe">{{ fulfilmentLabel(o) }}</span>
                     </span>
                     <StatusPill :order="o" size="sm" />
+                    <button
+                        v-if="etaActionFor(o)"
+                        type="button"
+                        class="flex h-9 items-center rounded-full border-[1.5px] border-cb-line bg-white px-4 text-[13px] font-bold text-cb-ink hover:border-cb-ink/40"
+                        @click="etaActionFor(o)!.run()"
+                    >
+                        {{ etaActionFor(o)!.label }}
+                    </button>
                     <button
                         v-if="actionFor(o)"
                         type="button"

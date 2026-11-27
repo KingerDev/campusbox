@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import CampusLogo from '@/components/landing/CampusLogo.vue';
 import ConfirmOrderModal from '@/components/panel/ConfirmOrderModal.vue';
+import EtaOrderModal from '@/components/panel/EtaOrderModal.vue';
 import TwoFactorNudge from '@/components/panel/TwoFactorNudge.vue';
 import { useOrderActions } from '@/composables/useOrderActions';
 import { usePanel, type PanelOrder } from '@/composables/usePanel';
@@ -43,7 +44,9 @@ const isActive = (r: string) => route().current(r) || route().current(r + '.*');
 const TAB_KEYS: NavKey[] = ['prehlad', 'vydaj', 'rez', 'ponuka'];
 const tabs = computed(() => nav.value.filter((n) => TAB_KEYS.includes(n.key)).sort((a, b) => TAB_KEYS.indexOf(a.key) - TAB_KEYS.indexOf(b.key)));
 const onAccount = computed(() => ['profile.*', 'password.*', 'two-factor.*'].some((r) => route().current(r)));
-const moreActive = computed(() => route().current('panel.more') || onAccount.value || nav.value.some((n) => !TAB_KEYS.includes(n.key) && isActive(n.route)));
+const moreActive = computed(
+    () => route().current('panel.more') || onAccount.value || nav.value.some((n) => !TAB_KEYS.includes(n.key) && isActive(n.route)),
+);
 
 // ---- toast ----
 const toast = ref<{ text: string; error: boolean } | null>(null);
@@ -412,5 +415,6 @@ const logout = () => router.post(route('logout'));
         </Transition>
 
         <ConfirmOrderModal />
+        <EtaOrderModal />
     </div>
 </template>

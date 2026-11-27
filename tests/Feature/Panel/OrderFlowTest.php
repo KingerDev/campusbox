@@ -41,6 +41,26 @@ class OrderFlowTest extends PanelTestCase
         $this->assertSame(OrderStatus::Issued, $order->fresh()->status);
     }
 
+    public function test_ready_time_can_be_changed_while_preparing()
+    {
+        $order = $this->order('KV-3307'); // pripravuje sa, čas 19:35
+
+        $this->as('samo')->post("/panel/objednavky/{$order->id}/cas", ['eta' => '19:50'])
+            ->assertSessionHas('toast', 'Nový čas 19:50 · študent dostal upozornenie');
+        $this->assertSame('19:50', $order->fresh()->eta);
+        $this->assertSame(OrderStatus::Preparing, $order->fresh()->status);
+
+        $this->as('samo')->post("/panel/objednavky/{$order->id}/cas", ['eta' => '7.50'])->assertSessionHasErrors('eta');
+        $this->assertSame('19:50', $order->fresh()->eta);
+    }
+
+    public function test_ready_time_cannot_be_changed_after_issue()
+    {
+        $order = $this->order('KV-5190'); // už vydaná
+        $this->as('peter')->post("/panel/objednavky/{$order->id}/cas", ['eta' => '19:50'])->assertSessionHasErrors('order');
+        $this->assertNull($order->fresh()->eta);
+    }
+
     public function test_order_can_be_rejected_with_reason()
     {
         $order = $this->order('KV-8840');

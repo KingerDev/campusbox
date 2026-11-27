@@ -36,6 +36,7 @@ Route::prefix('panel')->name('panel.')->group(function () {
         Route::get('objednavky', [OrderController::class, 'index'])->name('orders');
         Route::get('objednavky/nove', [OrderController::class, 'poll'])->name('orders.poll');
         Route::post('objednavky/{order}/potvrdit', [OrderController::class, 'confirm'])->name('orders.confirm');
+        Route::post('objednavky/{order}/cas', [OrderController::class, 'reschedule'])->name('orders.reschedule');
         Route::post('objednavky/{order}/odmietnut', [OrderController::class, 'reject'])->name('orders.reject');
         Route::post('objednavky/{order}/pripravene', [OrderController::class, 'ready'])->name('orders.ready');
         Route::post('objednavky/{order}/kurier', [OrderController::class, 'handover'])->name('orders.handover');
