@@ -1,0 +1,50 @@
+# Fotky ukážkových podnikov (BanskaBystricaSeeder)
+
+Zdroj: Openverse (Flickr a i.), licencie povoľujúce komerčné použitie. Pri CC BY / BY-SA treba uviesť autora – zoznam nižšie.
+
+- `kvas_cover.jpg` – „Bakery“, autor: InfoMofo, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/40689227@N00/141332285
+- `kvas_chlieb.jpg` – „Sourdough Bread Loaf“, autor: Agelaia, licencia CC BY 4.0 – https://commons.wikimedia.org/w/index.php?curid=143052198
+- `kvas_croissant.jpg` – „bez názvu“, autor: neuvedený, licencia CC CC0 1.0 – https://www.rawpixel.com/image/5947771/free-public-domain-cc0-photo
+- `kvas_sendvic.jpg` – „Ham cheese sandwich baguette“, autor: neuvedený, licencia CC CC0 1.0 – https://www.rawpixel.com/image/3294232/free-photo-image-baguette-baked-bread
+- `kvas_slimak.jpg` – „Cinnamon Roll“, autor: Denise P.S., licencia CC BY-ND 2.0 – https://www.flickr.com/photos/51934696@N08/8636087627
+- `kvas_buchty.jpg` – „White poppy seed rolls“, autor: muffinn, licencia CC BY 2.0 – https://www.flickr.com/photos/26445715@N00/8628145723
+- `forno_cover.jpg` – „Wood-fired marinara pizza at Fratellino Pizzeria in South Yarra“, autor: ultrakml, licencia CC BY 2.0 – https://www.flickr.com/photos/34948727@N00/7961360354
+- `forno_margherita.jpg` – „Pizza Margherita San Marzano tomatoes“, autor: Jakub Kapusnak, licencia CC CC0 1.0 – https://www.rawpixel.com/image/448258/authentic-italian-pizza-pieces
+- `forno_diavola.jpg` – „Italian salami pizza food photography“, autor: Jakub Kapusnak, licencia CC CC0 1.0 – https://www.rawpixel.com/image/448438/free-photo-image-pizza-crudo-salami
+- `forno_formaggi.jpg` – „Pizza ai quattro formaggi is a variety of pizza in Italian cuisine that is topped with a combination of four kinds of cheese.“, autor: Swetha B Chandran, licencia CC CC0 1.0 – https://wordpress.org/photos/photo/5365c26dad/
+- `forno_funghi.jpg` – „Mushroom ham pizza surface smeared“, autor: neuvedený, licencia CC CC0 1.0 – https://www.rawpixel.com/image/3292566/free-photo-image-pizza-slice-bread-cc0
+- `forno_tiramisu.jpg` – „Tiramisu - Raffaele Diomede“, autor: Raffaele Diomede from Pordenone, ITALIA, licencia CC BY 2.0 – https://commons.wikimedia.org/w/index.php?curid=11769909
+- `forno_caprese.jpg` – „Free closeup Caprese salad photo“, autor: neuvedený, licencia CC CC0 1.0 – https://www.rawpixel.com/image/5912444/image-public-domain-plant-green
+- `mlyn_cover.jpg` – „Restaurant Interior, Adigrat“, autor: Rod Waddington, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/64607715@N05/12582932184
+- `mlyn_halusky.jpg` – „Halušky“, autor: Dushan and Miae, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/97304820@N00/6872776256
+- `mlyn_kapustnica.jpg` – „Kapustnica“, autor: Dushan and Miae, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/97304820@N00/2180545646
+- `mlyn_rezen.jpg` – „Schnitzel mit Pommes“, autor: Christian Cable, licencia CC BY 2.0 – https://www.flickr.com/photos/67287915@N00/1277851411
+- `mlyn_pecene.jpg` – „Deer goulash, dumpling, leeks, cranberries“, autor: Kent Wang, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/27454212@N00/2802821792
+- `mlyn_cesnakova.jpg` – „IMG 0768 - Obertraun - Gasthof Dachsteinhof - Garlic Soup“, autor: Andrew Bossi, licencia CC BY-SA 2.5 – https://commons.wikimedia.org/w/index.php?curid=2685655
+- `mlyn_salat.jpg` – „File:Kapsalon Amstelveen.jpg“, autor: MartinD, licencia CC BY-SA 3.0 – https://commons.wikimedia.org/w/index.php?curid=11386773
+- `hmla_cover.jpg` – „Latte art“, autor: PoYang_博仰, licencia CC BY-ND 2.0 – https://www.flickr.com/photos/68146872@N00/101054840
+- `hmla_flatwhite.jpg` – „latte art“, autor: Phil Denton, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/37475039@N04/8301075175
+- `hmla_cheesecake.jpg` – „Cheesecake Slice“, autor: neuvedený, licencia CC CC0 1.0 – https://www.rawpixel.com/image/5969685/cheesecake-slice
+- `hmla_banana.jpg` – „Free slice corn bread butter“, autor: neuvedený, licencia CC CC0 1.0 – https://www.rawpixel.com/image/5904696/photo-image-public-domain-food-free
+- `hmla_avocado.jpg` – „Healthy Avocado Breakfast“, autor: neuvedený, licencia CC CC0 1.0 – https://www.rawpixel.com/image/5970474/healthy-avocado-breakfast
+- `hmla_mrkvovy.jpg` – „Carrot Cake“, autor: Lisa Fotios, licencia CC CC0 1.0 – https://stocksnap.io/photo/carrot-cake-A48UPBB6XM
+- `hmla_granola.jpg` – „Granola Yogurt“, autor: Jamie Hamel-Smith, licencia CC CC0 1.0 – https://stocksnap.io/photo/granola-yogurt-QL0I5DPNGX
+- `wok_cover.jpg` – „Veggie Teriyaki Bowl“, autor: punctuated, licencia CC BY 2.0 – https://www.flickr.com/photos/8567662@N02/6827332091
+- `wok_padthai.jpg` – „Pad Thai Vegetarian - Spicy Noodle“, autor: avlxyz, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/10559879@N00/2387448684
+- `wok_ramen.jpg` – „Free Japanese ramen bowl image“, autor: neuvedený, licencia CC CC0 1.0 – https://www.rawpixel.com/image/5925771/photo-image-public-domain-food-free
+- `wok_teriyaki.jpg` – „Chicken teriyaki bowl“, autor: The DLC, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/23083686@N00/4456138706
+- `wok_tofu.jpg` – „A black bowl filled with a colorful salad featuring pieces of spiced tofu, diced cucumbers, cherry tomatoes, yellow bell peppers, and various seeds“, autor: Ankit Panchal, licencia CC CC0 1.0 – https://wordpress.org/photos/photo/281698f371/
+- `wok_zavitky.jpg` – „Avocado Spring Rolls“, autor: Vegan Feast Catering, licencia CC BY 2.0 – https://www.flickr.com/photos/25128194@N02/4110720693
+- `wok_miso.jpg` – „miso soup“, autor: stu_spivack, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/35034346243@N01/6848754275
+- `med_cover.jpg` – „Free fruit tart image“, autor: neuvedený, licencia CC CC0 1.0 – https://www.rawpixel.com/image/5905498/free-fruit-tart-image-public-domain-cc0-photo
+- `med_medovnik.jpg` – „Hungarian Honey Cake“, autor: OctopusHat, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/67485853@N00/2163003903
+- `med_profiterolky.jpg` – „Profiteroles - Chimmy's Bakery, Richmond“, autor: avlxyz, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/10559879@N00/2363876228
+- `med_kremes.jpg` – „blejska kremšnita“, autor: seelensturm, licencia CC BY 2.0 – https://www.flickr.com/photos/61404197@N00/4865954563
+- `med_tartaleta.jpg` – „Free fruit tart image“, autor: neuvedený, licencia CC CC0 1.0 – https://www.rawpixel.com/image/5904397/free-fruit-tart-image-public-domain-cc0-photo
+- `med_orechovnik.jpg` – „Walnut Roll“, autor: noricum, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/43437767@N00/3135202141
+- `med_limonada.jpg` – „Aerial view of homemade lemonade“, autor: Jakub Kapusnak, licencia CC CC0 1.0 – https://www.rawpixel.com/image/447960/free-photo-image-mixed-drink-orange-aerial
+- `zel_cover.jpg` – „Paleo Buddha Bowl | paleokeittio.fi“, autor: Paleokeittiö, licencia CC BY-ND 2.0 – https://www.flickr.com/photos/97135437@N00/43618495595
+- `zel_kari.jpg` – „Chickpeas curry“, autor: pelican, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/85936780@N00/8563900925
+- `zel_buddha.jpg` – „Receta de buddha bowl“, autor: Mumumío, licencia CC BY 2.0 – https://www.flickr.com/photos/66491748@N05/41695870932
+- `zel_cvikla.jpg` – „Beetroot Borscht“, autor: avlxyz, licencia CC BY-SA 2.0 – https://www.flickr.com/photos/10559879@N00/4643511529
+- `zel_brownie.jpg` – „Brownie nappage chocolat“, autor: zigazou76, licencia CC BY 2.0 – https://www.flickr.com/photos/38712296@N07/6283814415
