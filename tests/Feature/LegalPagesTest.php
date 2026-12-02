@@ -20,4 +20,11 @@ class LegalPagesTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('Legal/Terms'));
     }
+
+    public function test_account_deletion_page_is_public(): void
+    {
+        $this->get('/zmazanie-uctu')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Legal/AccountDeletion'));
+    }
 }

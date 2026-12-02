@@ -31,6 +31,7 @@ defineProps<{ title: string; updated: string }>();
                 <span class="flex gap-4">
                     <a :href="route('legal.terms')" class="text-cb-cream no-underline hover:text-white">Obchodné podmienky</a>
                     <a :href="route('legal.privacy')" class="text-cb-cream no-underline hover:text-white">Ochrana osobných údajov</a>
+                    <a :href="route('legal.account-deletion')" class="text-cb-cream no-underline hover:text-white">Zmazanie účtu</a>
                 </span>
             </div>
         </footer>

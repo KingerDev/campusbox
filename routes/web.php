@@ -13,6 +13,7 @@ Route::get('/', function (Request $request) {
 // Právne stránky (odkazujú na ne aj appka, Google prihlásenie a App Store).
 Route::inertia('ochrana-osobnych-udajov', 'Legal/Privacy')->name('legal.privacy');
 Route::inertia('obchodne-podmienky', 'Legal/Terms')->name('legal.terms');
+Route::inertia('zmazanie-uctu', 'Legal/AccountDeletion')->name('legal.account-deletion');
 
 // Starter kit presmerúva po prihlásení na „dashboard“ – to je panel podniku.
 // Správca bez vlastného podniku ide rovno do administrácie.
