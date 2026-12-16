@@ -10,6 +10,9 @@ Route::get('/', function (Request $request) {
     ]);
 })->name('home');
 
+// Video ukážka na prezentácie. Nie „/video“ – to je skutočný priečinok v public/.
+Route::inertia('ukazka', 'Demo')->name('demo');
+
 // Právne stránky (odkazujú na ne aj appka, Google prihlásenie a App Store).
 Route::inertia('ochrana-osobnych-udajov', 'Legal/Privacy')->name('legal.privacy');
 Route::inertia('obchodne-podmienky', 'Legal/Terms')->name('legal.terms');
